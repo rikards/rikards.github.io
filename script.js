@@ -44,6 +44,10 @@ if (contactForm) {
     setTimeout(() => {
       contactForm.reset();
       contactForm.closest('details')?.removeAttribute('open');
+      if (window.location.hash === '#contact') {
+        window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
+      }
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     }, 0);
   });
 }
