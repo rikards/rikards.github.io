@@ -1,1 +1,51 @@
-<!doctype html><html lang="en-AU"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found | Northstarter</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fafbf9;color:#181a1d;font:16px/1.5 "Helvetica Neue",Arial,sans-serif}.x{text-align:center;padding:2rem}svg{width:52px;fill:#1947ef}h1{font-size:clamp(2rem,8vw,5rem);letter-spacing:-.05em;margin:.8rem 0}a{color:#1947ef}</style><div class="x"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M10 110L77 10H110L43 110Z M10 10H51L10 71Z"/></svg><h1>Page not found.</h1><p><a href="/">Return to Northstarter</a></p></div></html>
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <title>Page not found | Northstarter</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #fafbf9; color: #181a1d; font: 16px/1.6 "Helvetica Neue", Arial, sans-serif; }
+    .wrap { width: min(88%, 1200px); margin-inline: auto; }
+    header { padding: 24px 0; }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid #1947ef; outline-offset: 5px; }
+    .brand { display: inline-flex; align-items: center; gap: 9px; font-size: 22px; font-weight: 600; letter-spacing: -.04em; text-decoration: none; }
+    .brand svg { width: 27px; fill: #1947ef; }
+    main { padding: clamp(32px, 6vw, 85px) 0 68px; text-align: center; }
+    .illustration { width: min(100%, 480px); margin: 0 auto 12px; }
+    .illustration svg { display: block; width: 100%; }
+    .wayward { animation: drift .8s cubic-bezier(.2,.75,.25,1) both; }
+    @keyframes drift { from { transform: translate(-18px, 14px); opacity: .4; } to { transform: none; opacity: 1; } }
+    h1 { font-size: clamp(41px, 8vw, 86px); line-height: 1.04; letter-spacing: -.055em; margin: 0; }
+    p { margin: 18px auto 25px; max-width: 32ch; color: #454545; font-size: 18px; }
+    .home { display: inline-block; background: #1947ef; color: white; padding: 12px 19px; font-weight: 600; text-decoration: none; }
+    .home:hover { background: #1237bc; }
+    @media (prefers-reduced-motion: reduce) { .wayward { animation: none; } }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="/" aria-label="Northstarter home">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M10 110L77 10H110L43 110Z M10 10H51L10 71Z"/></svg>
+      <span>northstarter</span>
+    </a>
+  </header>
+  <main class="wrap">
+    <div class="illustration" aria-hidden="true">
+      <svg viewBox="0 0 480 205">
+        <path d="M54 162C143 187 228 96 398 104" fill="none" stroke="#1947ef" stroke-opacity=".33" stroke-dasharray="4 7"/>
+        <g transform="translate(395 49) scale(.32)">
+          <path class="wayward" fill="#1947ef" d="M10 110L77 10H110L43 110Z M10 10H51L10 71Z"/>
+        </g>
+      </svg>
+    </div>
+    <h1>Whoops, you’re a little off course.</h1>
+    <p>Sorry about that. Let’s get you back on track.</p>
+    <a class="home" href="/">Back to homepage <span aria-hidden="true">↗</span></a>
+  </main>
+</body>
+</html>

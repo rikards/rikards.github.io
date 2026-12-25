@@ -22,14 +22,14 @@ h1{font-size:clamp(43px,7.35vw,94px);font-weight:700;line-height:1.045;letter-sp
 .hero p{max-width:500px;margin:27px auto 0;font-size:clamp(16px,1.5vw,19px);line-height:1.65;color:var(--muted);text-wrap:pretty}
 .down{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-top:30px;border:1px solid #aab9fa;border-radius:50%;color:var(--blue);transition:background .3s,color .3s}
 .down:hover{background:var(--blue);color:white}.down svg{width:20px;fill:none;stroke:currentColor;stroke-width:1.5;transition:transform .3s}.down:hover svg{transform:translateY(3px)}
-.focus{border-top:1px solid var(--ink);padding:35px 0 65px}
+.focus{padding:35px 0 65px}
+.focus .tile h3{margin-top:0}
 h2{font-size:clamp(28px,3.2vw,40px);line-height:1.15;letter-spacing:-.045em;margin:0 0 34px}
 .focus-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px 7%}
 .tile,.method{position:relative;border-top:1px solid var(--line)}
 .tile{padding:21px 0 26px}
 .tile::before,.method::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
 .tile:hover::before,.method:hover::before{transform:scaleX(1)}
-.number{display:block;font-size:12px;font-variant-numeric:tabular-nums;color:var(--blue);transition:transform .3s}.tile:hover .number{transform:translateX(5px)}
 h3{font-size:clamp(20px,2.1vw,28px);line-height:1.2;letter-spacing:-.035em;margin:17px 0 10px}
 .tile p,.method p,.intro p{font-size:clamp(15px,1.35vw,17px);line-height:1.65;color:var(--muted);margin:0;text-wrap:pretty}
 .approach{background:var(--grey);padding:64px 0 72px}.approach-grid{display:grid;grid-template-columns:1fr 1.75fr;gap:7%}.intro h2{margin-bottom:20px}
@@ -48,3 +48,36 @@ footer{display:flex;align-items:center;justify-content:space-between;padding:25p
 @keyframes assemble-a{from{transform:translate(-22px,22px);opacity:0}to{transform:translate(0);opacity:1}}@keyframes assemble-b{from{transform:translate(18px,-18px);opacity:0}to{transform:translate(0);opacity:1}}@keyframes fold{from{transform:translateY(65%) rotateX(-60deg);opacity:.15}to{transform:translateY(0) rotateX(0);opacity:1}}@keyframes fade{from{transform:translateY(10px);opacity:.35}to{transform:translateY(0);opacity:1}}@keyframes symbol{from{transform:scale(.8) translateY(5px);opacity:.3}to{transform:scale(1) translateY(0);opacity:1}}@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.5)}}
 @media(max-width:640px){.wrap{width:88%}.brand{font-size:19px;gap:6px}.mark{width:24px;height:24px}.header-contact{font-size:12px;gap:5px}.hero{padding:70px 0 65px}h1{font-size:clamp(32px,10.2vw,50px)}.hero p{max-width:330px}.focus-grid,.approach-grid{grid-template-columns:1fr}.focus-grid{gap:5px}.approach-grid{gap:28px}.focus{padding-bottom:38px}.approach{padding:48px 0}.method{grid-template-columns:30px 1fr;gap:14px}.symbol{width:29px;height:29px}.contact{padding:54px 0}footer{padding:22px 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}.symbol *{transform:none!important}}
+.hero.wrap {
+  min-height: clamp(390px, calc(100svh - 275px), 660px);
+  padding: clamp(24px, 4.5vw, 62px) 0 54px;
+}
+.reveal { opacity: 1; transform: none; }
+@media (max-width: 640px) {
+  .hero.wrap { min-height: 0; padding: 32px 0 58px; }
+}
+@media (prefers-reduced-motion: reduce) {
+}
+
+  
+    .hero .line span{animation:none}
+    .hero .line:last-child span{display:inline-block;position:relative;isolation:isolate;padding:0 .13em .04em}
+    .hero .line:last-child span::before{
+      content:"";position:absolute;inset:.06em 0 .02em;z-index:-1;background:#e2eaff;
+      transform-origin:left;animation:highlight-sweep .72s cubic-bezier(.2,.72,.25,1) .12s both;
+    }
+    @keyframes highlight-sweep{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+    @media(prefers-reduced-motion:reduce){.hero .line span,.hero .line span::before{animation:none!important}}
+.hero h1 {
+  font-size: clamp(26px, 6.6vw, 88px);
+}
+
+.hero p {
+  max-width: 600px;
+  text-wrap: balance;
+}
+
+@media (max-width: 640px) {
+  .hero h1 { font-size: clamp(25px, 7.4vw, 46px); }
+  .hero p { max-width: 36ch; text-wrap: pretty; }
+}
