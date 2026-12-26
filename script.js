@@ -14,40 +14,21 @@ if (reduced || !('IntersectionObserver' in window)) {
   reveals.forEach((element) => observer.observe(element));
 }
 
-// Keep the native Formspree submission so its hosted reCAPTCHA still works.
-const contactForm = document.getElementById('contact-form');
-if (contactForm) {
-  const returnKey = 'northstarter:contact-submit-attempt';
-  let attempted = false;
-
-  contactForm.addEventListener('submit', () => {
-    attempted = true;
-    try {
-      sessionStorage.setItem(returnKey, '1');
-    } catch {
-      // The in-memory flag still works when the browser preserves this page.
-    }
-  });
-
-  window.addEventListener('pageshow', () => {
-    let shouldReset = attempted;
-    try {
-      shouldReset = shouldReset || sessionStorage.getItem(returnKey) === '1';
-      if (shouldReset) sessionStorage.removeItem(returnKey);
-    } catch {
-      // Storage may be unavailable in some browser settings.
-    }
-    if (!shouldReset) return;
-    attempted = false;
-
-    // Wait until the browser has finished restoring the form's fields.
-    setTimeout(() => {
-      contactForm.reset();
-      contactForm.closest('details')?.removeAttribute('open');
-      if (window.location.hash === '#contact') {
-        window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
-      }
-      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-    }, 0);
-  });
-}
+const form = document.getElementById('contact-form');
+const status = document.getElementById('form-status');
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const button = form.querySelector('button');
+  button.disabled = true;
+  status.textContent = 'Sending…';
+  try {
+    const response = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+    if (!response.ok) throw new Error('Form submission failed');
+    form.reset();
+    status.textContent = 'Thanks — your message has been sent.';
+  } catch (error) {
+    status.textContent = 'Sorry, the message could not be sent. Please try again.';
+  } finally {
+    button.disabled = false;
+  }
+});
